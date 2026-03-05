@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BGEC113 – Week 1 Exam | HangOut Publications</title>
+<style>
+  :root{--navy:#1a2752;--gold:#f5a623;--teal:#028090;--green:#1b7a3e;--red:#c0392b;--wa:#25D366;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',sans-serif;background:linear-gradient(135deg,#1a2752 0%,#028090 50%,#f5a623 100%);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px}
+  h1{color:#fff;text-align:center;font-size:1.6rem;margin-bottom:4px;text-shadow:1px 2px 6px rgba(0,0,0,.4)}
+  .sub{color:#ffe8a0;text-align:center;font-size:.9rem;margin-bottom:18px}
+  #pw-card{background:#fff;border-radius:18px;padding:36px 32px;max-width:420px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.25);text-align:center}
+  #pw-card h2{color:var(--navy);margin-bottom:6px;font-size:1.3rem}
+  #pw-card p{color:#555;font-size:.85rem;margin-bottom:22px}
+  .lock-icon{font-size:3rem;margin-bottom:10px}
+  #pw-error{color:#c0392b;font-size:.82rem;margin-top:-8px;margin-bottom:10px;display:none;font-weight:600}
+  .shake{animation:shake .4s ease}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+  #reg-card{display:none;background:#fff;border-radius:18px;padding:36px 32px;max-width:480px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+  #reg-card h2{color:var(--navy);margin-bottom:6px;font-size:1.3rem}
+  #reg-card p{color:#555;font-size:.85rem;margin-bottom:20px}
+  label{display:block;font-size:.85rem;font-weight:600;color:#333;margin-bottom:4px}
+  input{width:100%;padding:10px 14px;border:1.5px solid #ccc;border-radius:8px;font-size:.95rem;margin-bottom:14px;outline:none;transition:.2s}
+  input:focus{border-color:var(--teal)}
+  .btn{display:block;width:100%;padding:13px;background:linear-gradient(90deg,var(--navy),var(--teal));color:#fff;border:none;border-radius:10px;font-size:1rem;font-weight:700;cursor:pointer;letter-spacing:.5px;transition:.2s}
+  .btn:hover{opacity:.9}
+  #exam-wrap{display:none;max-width:800px;width:100%}
+  .sticky-bar{position:sticky;top:0;z-index:99;background:linear-gradient(90deg,#1a2752,#028090);border-radius:14px;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;box-shadow:0 4px 18px rgba(0,0,0,.3)}
+  .sticky-bar .info{color:#fff;font-size:.85rem}
+  .sticky-bar .info span{color:var(--gold);font-weight:700}
+  #timer{background:var(--gold);color:var(--navy);font-weight:800;font-size:1.1rem;padding:6px 18px;border-radius:20px;letter-spacing:1px}
+  #timer.danger{background:#e74c3c;color:#fff;animation:pulse .7s infinite alternate}
+  @keyframes pulse{from{opacity:1}to{opacity:.5}}
+  .q-card{background:#fff;border-radius:14px;padding:22px 26px;margin-bottom:16px;box-shadow:0 3px 14px rgba(0,0,0,.1)}
+  .q-num{font-size:.75rem;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+  .q-text{font-size:.97rem;color:#222;line-height:1.55;margin-bottom:14px;font-weight:600}
+  .opt{display:flex;align-items:flex-start;gap:10px;padding:8px 12px;border-radius:8px;cursor:pointer;transition:.15s;margin-bottom:6px;border:1.5px solid #e8e8e8}
+  .opt:hover{background:#e8f7f7;border-color:var(--teal)}
+  .opt input[type=radio]{margin-top:3px;accent-color:var(--teal)}
+  .opt label{cursor:pointer;font-size:.9rem;color:#333}
+  textarea.essay{width:100%;min-height:100px;padding:10px;border:1.5px solid #ccc;border-radius:8px;font-size:.9rem;resize:vertical;margin-top:4px}
+  textarea.essay:focus{outline:none;border-color:var(--teal)}
+  .submit-btn{background:linear-gradient(90deg,var(--navy),#1a6e80);color:#fff;border:none;border-radius:12px;padding:15px 40px;font-size:1.05rem;font-weight:700;cursor:pointer;display:block;margin:10px auto 30px;transition:.2s}
+  .submit-btn:hover{opacity:.88}
+  #result-wrap{display:none;max-width:720px;width:100%}
+  .res-card{background:#fff;border-radius:18px;padding:32px 28px;box-shadow:0 10px 36px rgba(0,0,0,.2);text-align:center;margin-bottom:18px}
+  .grade-badge{font-size:5rem;font-weight:900;margin:10px 0}
+  .grade-A{color:#1b7a3e}.grade-B{color:#028090}.grade-C{color:#f39c12}.grade-D{color:#e74c3c}
+  .score-line{font-size:1.6rem;font-weight:700;color:var(--navy);margin-bottom:6px}
+  .score-sub{font-size:.9rem;color:#666;margin-bottom:14px}
+  .quote-box{background:#f0f9fa;border-left:4px solid var(--teal);border-radius:8px;padding:14px 18px;margin:14px 0;text-align:left}
+  .quote-box p{font-style:italic;color:#444;font-size:.92rem;line-height:1.6}
+  .quote-box .attr{font-size:.78rem;color:#888;margin-top:6px;font-style:normal;font-weight:600}
+  .breakdown{text-align:left;background:#fff;border-radius:14px;padding:22px 24px;box-shadow:0 4px 18px rgba(0,0,0,.1);margin-bottom:18px}
+  .breakdown h3{color:var(--navy);margin-bottom:14px;font-size:1rem}
+  .ans-row{display:flex;justify-content:space-between;align-items:flex-start;padding:8px 0;border-bottom:1px solid #f0f0f0;font-size:.83rem;gap:10px}
+  .ans-row:last-child{border-bottom:none}
+  .ans-row .qtext{color:#333;flex:1}
+  .correct-tag{background:#d4efdf;color:#1b7a3e;padding:2px 8px;border-radius:12px;font-weight:700;white-space:nowrap;font-size:.75rem}
+  .wrong-tag{background:#fadbd8;color:#c0392b;padding:2px 8px;border-radius:12px;font-weight:700;white-space:nowrap;font-size:.75rem}
+  .essay-tag{background:#d0eef2;color:#028090;padding:2px 8px;border-radius:12px;font-weight:700;white-space:nowrap;font-size:.75rem}
+  .action-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:24px}
+  .wa-btn{background:var(--wa);color:#fff;border:none;padding:13px 24px;border-radius:10px;font-size:.95rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px;transition:.2s}
+  .wa-btn:hover{opacity:.87}
+  .gm-btn{background:#ea4335;color:#fff;border:none;padding:13px 24px;border-radius:10px;font-size:.95rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px;transition:.2s}
+  .gm-btn:hover{opacity:.87}
+  footer{color:rgba(255,255,255,.65);font-size:.78rem;text-align:center;margin-top:10px;padding-bottom:14px}
+</style>
+</head>
+<body>
+<h1>🌍 BGEC113: Introduction to Environmental Management</h1>
+<p class="sub">Week 1 — Overview of the Environment | UPSA · 2025/2026</p>
+
+<div id="pw-card">
+  <div class="lock-icon">🔒</div>
+  <h2>Exam Access Required</h2>
+  <p>This exam is password-protected. Enter the access password provided by your lecturer to continue.</p>
+  <label for="pw-input">Access Password</label>
+  <input type="password" id="pw-input" placeholder="••••••••••••" onkeydown="if(event.key==='Enter') checkPassword()"/>
+  <div id="pw-error">❌ Incorrect password. Please try again.</div>
+  <button class="btn" onclick="checkPassword()">🔓 Unlock Exam</button>
+</div>
+
+<div id="reg-card">
+  <h2>🎓 Student Registration</h2>
+  <p>Complete your details below to begin the 40-minute timed exam. You have <strong>one attempt only</strong>.</p>
+  <label>Full Name</label><input type="text" id="sname" placeholder="e.g. Kofi Mensah"/>
+  <label>Student ID</label><input type="text" id="sid" placeholder="e.g. UPS/BA/23/0012"/>
+  <label>Programme</label><input type="text" id="sprog" placeholder="e.g. BA Business Administration"/>
+  <button class="btn" onclick="startExam()">🚀 Start Exam</button>
+</div>
+
+<div id="exam-wrap">
+  <div class="sticky-bar">
+    <div class="info"><div>Student: <span id="bar-name">—</span></div><div>ID: <span id="bar-id">—</span></div></div>
+    <div id="timer">40:00</div>
+    <div class="info" style="text-align:right"><div>BGEC113</div><div>Week 1 Exam</div></div>
+  </div>
+  <div id="questions-container"></div>
+  <button class="submit-btn" onclick="submitExam(false)">✅ Submit Exam</button>
+</div>
+
+<div id="result-wrap">
+  <div class="res-card">
+    <h2 style="color:var(--navy);margin-bottom:4px">📊 Exam Results</h2>
+    <p id="res-student" style="color:#666;font-size:.9rem;margin-bottom:14px"></p>
+    <div class="grade-badge" id="res-grade"></div>
+    <div class="score-line" id="res-score"></div>
+    <div class="score-sub" id="res-sub"></div>
+    <div class="quote-box"><p id="quote-text"></p><p class="attr">— HangOut Publications</p></div>
+  </div>
+  <div class="breakdown"><h3>📋 Answer Breakdown</h3><div id="breakdown-list"></div></div>
+  <div class="action-btns">
+    <button class="wa-btn" onclick="sendWhatsApp()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.556 4.116 1.526 5.845L.057 23.552a.5.5 0 00.611.611l5.708-1.469A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.947 0-3.775-.5-5.363-1.376l-.386-.214-3.995 1.027 1.027-3.995-.214-.386A9.951 9.951 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      Send via WhatsApp
+    </button>
+    <button class="gm-btn" onclick="sendGmail()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4C2.897 4 2 4.897 2 6v12c0 1.103.897 2 2 2h16c1.103 0 2-.897 2-2V6c0-1.103-.897-2-2-2zm0 2v.511l-8 6.16-8-6.16V6h16zM4 18V9.044l7.386 5.688a1 1 0 001.228 0L20 9.044V18H4z"/></svg>
+      Send via Gmail
+    </button>
+  </div>
+</div>
+<footer>HangOut Publications · UPSA &nbsp;|&nbsp; BGEC113 Introduction to Environmental Management &nbsp;|&nbsp; 2025/2026</footer>
+
+<script>
+const EXAM_PASSWORD='Real Estate1';
+const quotes={A:"Excellent! You have demonstrated a thorough understanding of the environment and its components. The environment needs champions like you — keep leading the way!",B:"Well done! You have a strong grasp of environmental concepts. Keep building on this knowledge — just like a healthy ecosystem, your understanding will keep growing.",C:"Good effort! The environment is complex and so is mastering it. Review the areas you missed and remember: even the mightiest rainforest started from a single seed.",D:"Don't give up! Every great environmental manager once struggled with the basics. Revisit the Week 1 content and come back stronger — the ecosystem of knowledge rewards persistence."};
+
+const allQuestions=[
+  {type:'mcq',q:"According to Einstein, the environment is best defined as:",opts:["Everything that is man-made and surrounds us","Everything that isn't me","The physical surroundings of an organism","The natural and built components of the Earth"],ans:1},
+  {type:'mcq',q:"Which definition describes the environment as 'the physical surroundings which include land (lithosphere), water (hydrosphere) and air (atmosphere)'?",opts:["Black's Law Dictionary","Bernie & Boyle","Cunningham & Saigo","Buchanan"],ans:1},
+  {type:'mcq',q:"According to Cunningham & Saigo, the environment refers to:",opts:["Everything that surrounds and affects an organism during its lifetime","Only the natural world excluding human settlements","The socio-cultural components of human life","The combination of air, water and land only"],ans:0},
+  {type:'mcq',q:"Black's Law Dictionary defines the environment as:",opts:["The totality of physical, economic, cultural, aesthetic and social circumstances and factors which surround and affect the desirability and value of property and the quality of people's lives","Everything that surrounds and affects a living organism","The physical surroundings including land, water and air","The natural world as it exists without human interference"],ans:0},
+  {type:'mcq',q:"The THREE main components of the environment as discussed in the lecture are:",opts:["Biotic, abiotic, and cultural components","Natural, built, and socio-cultural components","Physical, chemical, and biological components","Land, water, and air components"],ans:1},
+  {type:'mcq',q:"Which of the following is an example of the BUILT environment?",opts:["Forests and rivers","Roads, buildings, and infrastructure","Cultural traditions and social norms","Soil and mineral deposits"],ans:1},
+  {type:'mcq',q:"The socio-cultural component of the environment refers to:",opts:["Man-made physical structures","Natural ecosystems and biodiversity","Human institutions, values, beliefs, traditions and social systems","The chemical composition of soil and water"],ans:2},
+  {type:'mcq',q:"What percentage of the Earth's surface is covered by the hydrosphere (water)?",opts:["29%","50%","71%","85%"],ans:2},
+  {type:'mcq',q:"The lithosphere covers approximately what percentage of the Earth's surface?",opts:["10%","29%","50%","71%"],ans:1},
+  {type:'mcq',q:"The atmosphere is described as:",opts:["A 50km envelope of gases surrounding the Earth","A 100km envelope of gases surrounding the Earth","A 200km envelope of gases surrounding the Earth","A 500km envelope of gases surrounding the Earth"],ans:1},
+  {type:'mcq',q:"Natural resources are classified into TWO main categories based on their origin. These are:",opts:["Renewable and non-renewable resources","Biotic and abiotic resources","Terrestrial and aquatic resources","Organic and inorganic resources"],ans:1},
+  {type:'mcq',q:"Biotic natural resources are:",opts:["Resources derived from non-living matter such as minerals and water","Resources derived from living organisms such as forests, animals and fish","Resources that can be replenished naturally over time","Resources formed deep within the Earth over millions of years"],ans:1},
+  {type:'mcq',q:"Which of the following is an example of an ABIOTIC natural resource?",opts:["Timber","Fish","Mineral deposits","Forests"],ans:2},
+  {type:'mcq',q:"Renewable natural resources are best described as:",opts:["Resources that exist in fixed quantities and cannot be replaced once used","Resources that can be replenished naturally over time if not overexploited","Resources that are entirely man-made and recyclable","Resources found only in the ocean"],ans:1},
+  {type:'mcq',q:"Which of the following is a NON-RENEWABLE resource?",opts:["Solar energy","Timber","Wind","Fossil fuels (oil and gas)"],ans:3},
+  {type:'mcq',q:"Solar energy, wind energy and water (hydro) are examples of:",opts:["Non-renewable resources","Abiotic non-renewable resources","Renewable resources","Biotic resources"],ans:2},
+  {type:'mcq',q:"The Earth's biosphere consists of THREE spheres. Which option correctly identifies all three?",opts:["Atmosphere, stratosphere, and mesosphere","Hydrosphere, lithosphere, and atmosphere","Biosphere, geosphere, and ecosphere","Troposphere, lithosphere, and hydrosphere"],ans:1},
+  {type:'mcq',q:"According to Buchanan, the environment is defined as:",opts:["Everything that surrounds and affects a living organism","All external conditions and factors that affect a living organism","The totality of physical, cultural and social circumstances affecting property value","The physical surroundings including land, water and air only"],ans:1},
+  {type:'mcq',q:"Which of the following statements about the atmosphere is CORRECT?",opts:["The atmosphere is a 50km envelope of gases surrounding the Earth","The atmosphere contains only oxygen and nitrogen","The atmosphere is a 100km envelope of gases surrounding the Earth","The atmosphere covers 71% of the Earth's surface"],ans:2},
+  {type:'mcq',q:"The natural environment component refers to:",opts:["Human-made structures and urban spaces","Naturally occurring features such as landforms, water bodies, soils, climate and living organisms","Social institutions and cultural traditions","Industrial and commercial infrastructure"],ans:1},
+  {type:'mcq',q:"Which combination correctly pairs the resource type with an example?",opts:["Biotic + Renewable = Coal","Abiotic + Non-renewable = Mineral deposits","Biotic + Non-renewable = Forests","Abiotic + Renewable = Fish"],ans:1},
+  {type:'mcq',q:"The concept of the environment being 'everything that isn't me' was proposed by:",opts:["Cunningham & Saigo","Black's Law Dictionary","Einstein","Buchanan"],ans:2},
+  {type:'mcq',q:"Land degradation and desertification are environmental concerns that fall under which component of the environment?",opts:["Socio-cultural component","Built environment","Natural environment — specifically the lithosphere","Atmosphere"],ans:2},
+  {type:'mcq',q:"Which of the following BEST describes why the environment is important to mankind?",opts:["It provides only aesthetic value and scenic beauty","It provides raw materials, life-sustaining services, and absorbs waste through its sink function","It is important only for agricultural production","It is only relevant for developing nations that depend on nature"],ans:1},
+  {type:'mcq',q:"Fish, forests, and agricultural land are examples of which category of natural resources?",opts:["Abiotic non-renewable resources","Abiotic renewable resources","Biotic renewable resources","Biotic non-renewable resources"],ans:2},
+  {type:'essay',q:"Define the term 'environment' using at least THREE different scholarly definitions from the lecture. What common themes emerge from these definitions?"},
+  {type:'essay',q:"Describe the THREE main components of the environment (natural, built, and socio-cultural). Give TWO examples of each component."},
+  {type:'essay',q:"Explain the structure of the Earth's biosphere. In your answer, describe the hydrosphere, lithosphere, and atmosphere with relevant statistics."},
+  {type:'essay',q:"Distinguish between biotic and abiotic natural resources. Give THREE examples of each and explain their importance to human development."},
+  {type:'essay',q:"Explain the difference between renewable and non-renewable natural resources. Why is this distinction important for environmental management?"},
+  {type:'essay',q:"Discuss how the built environment interacts with the natural environment. What are the potential negative consequences of an expanding built environment?"},
+  {type:'essay',q:"Explain the socio-cultural component of the environment and discuss how human culture and social systems influence environmental decision-making."},
+  {type:'essay',q:"Why is the environment considered an asset to mankind? Discuss the source function, life-sustaining services, and the sink function of the environment."},
+  {type:'essay',q:"Using examples from Ghana, explain how both renewable and non-renewable natural resources contribute to the country's economic development."},
+  {type:'essay',q:"Discuss the relationship between the three spheres of the Earth's biosphere (hydrosphere, lithosphere, atmosphere) and explain how human activities affect each sphere."}
+];
+
+let studentName='',studentId='',studentProg='';
+let timerInterval=null,secondsLeft=40*60,startTime=null,submitted=false;
+
+function checkPassword(){
+  const val=document.getElementById('pw-input').value;
+  const errEl=document.getElementById('pw-error');
+  const card=document.getElementById('pw-card');
+  if(val===EXAM_PASSWORD){card.style.display='none';document.getElementById('reg-card').style.display='block';}
+  else{errEl.style.display='block';card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');document.getElementById('pw-input').value='';setTimeout(()=>card.classList.remove('shake'),400);}
+}
+
+function startExam(){
+  studentName=document.getElementById('sname').value.trim();
+  studentId=document.getElementById('sid').value.trim();
+  studentProg=document.getElementById('sprog').value.trim();
+  if(!studentName||!studentId||!studentProg){alert('Please fill in all fields before starting.');return;}
+  if(localStorage.getItem('bgec113_w1_done')==='1'){alert('⚠️ You have already submitted this exam. Only one attempt is allowed.');return;}
+  document.getElementById('reg-card').style.display='none';
+  document.getElementById('exam-wrap').style.display='block';
+  document.getElementById('bar-name').textContent=studentName;
+  document.getElementById('bar-id').textContent=studentId;
+  buildQuestions();startTime=Date.now();timerInterval=setInterval(tick,1000);
+}
+
+function buildQuestions(){
+  const c=document.getElementById('questions-container');c.innerHTML='';
+  allQuestions.forEach((q,i)=>{
+    const card=document.createElement('div');card.className='q-card';
+    const section=i<25?'Objectives (MCQ)':'Theory';
+    card.innerHTML=`<div class="q-num">Question ${i+1} of ${allQuestions.length} &nbsp;|&nbsp; ${section}</div><div class="q-text">${q.q}</div>`;
+    if(q.type==='mcq'){
+      q.opts.forEach((opt,j)=>{
+        const row=document.createElement('div');row.className='opt';
+        row.innerHTML=`<input type="radio" name="q${i}" id="q${i}o${j}" value="${j}"><label for="q${i}o${j}">${String.fromCharCode(65+j)}. ${opt}</label>`;
+        card.appendChild(row);
+      });
+    } else {
+      const ta=document.createElement('textarea');ta.className='essay';ta.id=`essay${i}`;ta.placeholder='Type your answer here…';card.appendChild(ta);
+    }
+    c.appendChild(card);
+  });
+}
+
+function tick(){
+  secondsLeft--;
+  const m=Math.floor(secondsLeft/60),s=secondsLeft%60;
+  const el=document.getElementById('timer');
+  el.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  if(secondsLeft<=300)el.classList.add('danger');
+  if(secondsLeft<=0){clearInterval(timerInterval);submitExam(true);}
+}
+
+function submitExam(auto){
+  if(submitted)return;
+  if(!auto&&!confirm('Are you sure you want to submit your exam? This cannot be undone.'))return;
+  submitted=true;clearInterval(timerInterval);
+  localStorage.setItem('bgec113_w1_done','1');
+  const elapsed=Math.round((Date.now()-startTime)/1000);
+  const mm=Math.floor(elapsed/60),ss=elapsed%60;
+  const timeUsed=`${String(mm).padStart(2,'0')}m ${String(ss).padStart(2,'0')}s`;
+  let correct=0,wrong=[];const breakdown=[];
+  allQuestions.forEach((q,i)=>{
+    if(q.type==='mcq'){
+      const sel=document.querySelector(`input[name="q${i}"]:checked`);
+      const chosen=sel?parseInt(sel.value):-1;const ok=chosen===q.ans;
+      if(ok)correct++;else wrong.push(i+1);
+      breakdown.push({num:i+1,type:'mcq',text:q.q,correct:ok,ans:q.ans});
+    } else {breakdown.push({num:i+1,type:'essay',text:q.q});}
+  });
+  const pct=Math.round((correct/25)*100);
+  let grade='D';if(pct>=80)grade='A';else if(pct>=70)grade='B';else if(pct>=60)grade='C';
+  document.getElementById('exam-wrap').style.display='none';
+  document.getElementById('result-wrap').style.display='block';
+  document.getElementById('res-student').textContent=`${studentName} | ${studentId} | ${studentProg}`;
+  const gEl=document.getElementById('res-grade');gEl.textContent=grade;gEl.className=`grade-badge grade-${grade}`;
+  document.getElementById('res-score').textContent=`${correct} / 25 (${pct}%)`;
+  document.getElementById('res-sub').textContent=`Time used: ${timeUsed} | Theory questions are assessed separately by your lecturer.`;
+  document.getElementById('quote-text').textContent=quotes[grade];
+  const bl=document.getElementById('breakdown-list');bl.innerHTML='';
+  breakdown.forEach(b=>{
+    const row=document.createElement('div');row.className='ans-row';
+    if(b.type==='mcq'){const tag=b.correct?`<span class="correct-tag">✓ Correct</span>`:`<span class="wrong-tag">✗ Wrong (Ans: ${String.fromCharCode(65+b.ans)})</span>`;
+    row.innerHTML=`<span class="qtext"><strong>Q${b.num}:</strong> ${b.text.substring(0,80)}…</span>${tag}`;}
+    else{row.innerHTML=`<span class="qtext"><strong>Q${b.num} (Theory):</strong> ${b.text.substring(0,80)}…</span><span class="essay-tag">📝 Submitted</span>`;}
+    bl.appendChild(row);
+  });
+  window._examResult={studentName,studentId,studentProg,grade,correct,total:25,pct,timeUsed,wrong};
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function sendWhatsApp(){
+  const r=window._examResult;if(!r){alert('Submit the exam first.');return;}
+  const wrongList=r.wrong.length?r.wrong.join(', '):'None';
+  const msg=`🌍 *BGEC113 – Week 1 Exam Result*\n━━━━━━━━━━━━━━━━━━━━\n👤 *Name:* ${r.studentName}\n🆔 *Student ID:* ${r.studentId}\n🎓 *Programme:* ${r.studentProg}\n⏱ *Time Used:* ${r.timeUsed}\n━━━━━━━━━━━━━━━━━━━━\n📊 *Score:* ${r.correct}/${r.total} (${r.pct}%)\n🏅 *Grade:* ${r.grade}\n❌ *Wrong Questions:* ${wrongList}\n━━━━━━━━━━━━━━━━━━━━\n_Powered by HangOut Publications · UPSA_`;
+  window.open(`https://wa.me/233531548864?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+function sendGmail(){
+  const r=window._examResult;if(!r){alert('Submit the exam first.');return;}
+  const wrongList=r.wrong.length?r.wrong.join(', '):'None';
+  const subject=`BGEC113 Week 1 Exam Result – ${r.studentName} (${r.studentId})`;
+  const body=`BGEC113 – Week 1 Exam Result\n\nName: ${r.studentName}\nStudent ID: ${r.studentId}\nProgramme: ${r.studentProg}\nTime Used: ${r.timeUsed}\n\nScore: ${r.correct}/${r.total} (${r.pct}%)\nGrade: ${r.grade}\nWrong Questions (MCQ): ${wrongList}\n\nNote: Theory questions (Q26–Q35) are submitted for lecturer assessment.\n\nPowered by HangOut Publications · UPSA`;
+  window.open(`https://mail.google.com/mail/?view=cm&to=cudjoemensah5%40gmail.com&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,'_blank');
+}
+</script>
+</body>
+</html>
